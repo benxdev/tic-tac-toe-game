@@ -1,0 +1,3 @@
+(1) enforce play value limitation. limit to only X & O inputs irregardless of keyboard press.
+(2) add scoring for player. this will require storing state and checking positions.
+(3) announce result and winner after n movess. winning can occur before n moves are reached.
