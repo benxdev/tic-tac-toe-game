@@ -1,75 +1,42 @@
-package main
+// // package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	// "strings"
-)
+// // import (
+// // 	"bufio"
+// // 	"fmt"
+// // 	"os"
+// // 	// "strings"
+// // )
 
-func main() {
-	play()
-}
+// // func main() {
+// // 	play()
+// // }
 
-type Cell struct {
-    Value string // "X", "O", or  default "-"
-}
+// // type Cell struct {
+// //     Value string // "X", "O", or  default "-"
+// // }
 
-type Game struct {
-    Board [][]Cell 
-}
+// // type Game struct {
+// //     Board [][]Cell 
+// // }
 
-var game = Game{
-    Board: [][]Cell{
-        {{" "}, {" "}, {" "}},
-        {{" "}, {" "}, {" "}},
-        {{" "}, {" "}, {" "}},
-    },
-}
-func play() {
-	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Print("player 1 name: ")
-	scanner.Scan()
-	p1Name := scanner.Text()
-	fmt.Print("player 2 name: ")
-	scanner.Scan()
-	p2Name := scanner.Text()
+// // var game = Game{
+// //     Board: [][]Cell{
+// //         {{" "}, {" "}, {" "}},
+// //         {{" "}, {" "}, {" "}},
+// //         {{" "}, {" "}, {" "}},
+// //     },
+// // }
+// // func play() {
+// // 	scanner := bufio.NewScanner(os.Stdin)
+// // 	fmt.Print("player 1 name: ")
+// // 	scanner.Scan()
+// // 	p1Name := scanner.Text()
+// // 	fmt.Print("player 2 name: ")
+// // 	scanner.Scan()
+// // 	p2Name := scanner.Text()
 
-	fmt.Printf("player1 name: %s\n player2 name: %s\n", p1Name, p2Name)
-	fmt.Print(game.Board)
-
-	// var m = [][]string{
-	// 	{"-", "-", "-"},
-	// 	{"-", "-", "-"},
-	// 	{"-", "-", "-"},
-	// }
-
-	// player1 := Player{
-	// 	Name:      p1Name,
-	// 	GameBoard: m,
-	// }
-
-	// player2 := Player {
-	// 	Name: 		p2Name,
-	// 	GameBoard: m,
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// // 	fmt.Printf("player1 name: %s\n player2 name: %s\n", p1Name, p2Name)
+// // 	fmt.Print(game.Board)
 
 
 
@@ -77,8 +44,10 @@ func play() {
 // package main
 
 // import (
+// 	"bufio"
 // 	"fmt"
 // 	"strings"
+// 	"os"
 // )
 
 // func main() {
@@ -189,4 +158,26 @@ func play() {
 // 	"bm": {2, 1}, "bottommiddle": {2, 1},
 // 	"br": {2, 2}, "bottomright": {2, 2},
 // }
+package main 
 
+import (
+	"bufio"
+	"os"
+	"fmt"
+	// "log"
+)
+
+
+var scanner =  bufio.NewScanner(os.Stdin)
+func readLine(s *bufio.Scanner, prompt string) string {
+    fmt.Print(prompt)
+    s.Scan()
+    return s.Text()
+}
+func main() {
+	// usage:
+	p1Name := readLine(scanner, "player 1 name: ")
+	p2Name := readLine(scanner, "player 2 name: ")	
+
+	fmt.Print("player 1: ", p1Name, "\n", "player 2: ", p2Name)
+}
