@@ -1,8 +1,8 @@
 // **************************************** DATA ARE DEFINED HERE ****************************************
-
 package main
 
-type Matrix [][]string
+
+type Matrix [3][3]string
 
 // intialize matrix
 var M = Matrix{
@@ -31,3 +31,12 @@ var AlignmentMap = map[string][2]int{
 	"bm": {2, 1}, "bottommiddle": {2, 1},
 	"br": {2, 2}, "bottomright": {2, 2},
 }
+
+var Wins = [8][3][2]string{
+        // rows
+          {{{0,0}, {0,1}, {0,2}}, {{1,0}, {1,1}, {1,2}}, {{2,0}, {2,1}, {2,2}}},
+        // columns
+        {{{0,0}, {1,0}, {2,0}}, {{0,1}, {1,1}, {2,1}}, {{0,2}, {1,2}, {2,2}}},
+        // diagonals
+        {{{0,0}, {1,1}, {2,2}}, {{0,2}, {1,1}, {2,0}}},
+    }	

@@ -1,11 +1,10 @@
-// **************************************** FUNCTIONS ARE DEFINED HERE  ****************************************
+	// **************************************** FUNCTIONS ARE DEFINED HERE  ****************************************
 package main
 
 import (
 	"fmt"
 	"strings"
 )
-
 
 // print the matrix.
 func PrintM(pm Matrix) {
@@ -14,7 +13,6 @@ func PrintM(pm Matrix) {
 	}
 	fmt.Println(strings.Repeat(".......", 7))
 }
-
 
 // check for when the play is on the last move.
 func IsLastMove(c, mvs int) bool {
