@@ -6,7 +6,7 @@ type Matrix [][]string
 // slice to store the current new state of the matrix after alteration
 var History = []Matrix{}
 
-var ValueHistory = []string{}
+// var ValueHistory = []string{}
 
 // intialize matrix
 var M = Matrix{

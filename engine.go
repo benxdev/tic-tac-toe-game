@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -31,15 +32,17 @@ func InputIsOk(p, v string) bool {
 
 // indicate player turns.
 func SwitchTurn(v, p1, p2 string) {
-	ValueHistory = append(ValueHistory, v)
-	currentV := ValueHistory[len(ValueHistory)-1]
-	if currentV == "X" {
+	vHis := []string{}
+	vHis = append(vHis, v)
+	v = vHis[len(vHis)-1]
+	if v == "X" {
 		fmt.Println("Next Player Turn: ", p2)
 	}
-	if currentV == "O" {
+	if v == "O" {
 		fmt.Println("Next Player Turn: ", p1)
 	}
 }
+
 
 // store the current playing state of the matrix.
 func MStateRecord(m Matrix) []Matrix {
@@ -55,27 +58,27 @@ func MStateRetrieve(hs []Matrix) Matrix {
 	return currentState
 }
 
-// checks for when a player has won by putting their own value in a straight line.
-func DetermineWin(m Matrix) bool {
+// checks that a player has won by putting their own value in a straight line.
+func DetermineWin(m Matrix) (string, bool) {
 	// check rows.
 	for i := range 3 {
 		if m[i][0] != "-" && m[i][0] == m[i][1] && m[i][1] == m[i][2] {
-			return true
+			return m[i][0], true
 		}
 	}
 	// check columns.
 	for j := range 3 {
 		if m[0][j] != "-" && m[0][j] == m[1][j] && m[1][j] == m[2][j] {
-			return true
+			return m[0][j], true
 		}
 	}
 	// check two diagonals.
 	if m[0][0] != "-" && m[0][0] == m[1][1] && m[1][1] == m[2][2] {
-		return true
+		return m[0][0], true
 	}
 	if m[0][2] != "-" && m[0][2] == m[1][1] && m[1][1] == m[2][0] {
-		return true
+		return m[0][2], true
 	}
 
-	return false // no winner.
+	return m[-0][-0], false
 }

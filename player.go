@@ -12,12 +12,12 @@ import (
 func GetPlayerName() (string, string) {
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
-		fmt.Println("\nGame Over.")
+		fmt.Println("Game Over.")
 		os.Exit(0)
 	}
 	input := strings.TrimSpace(scanner.Text())
 	if input == "" {
-		fmt.Println("Invalid Input - Game Over")
+		fmt.Println("Invalid Input - Game Over!")
 		os.Exit(0)
 	}
 	return input, input
@@ -38,7 +38,7 @@ func SetPlayerValue(n uint8) string {
 func GetPositionAndPlayValue() (string, string) {
 	// get the position of placement and value to be placed.
 	var playerPosition, playerValue string
-	fmt.Print("\nset position and value (e.g: tr <enter> x): \n")
+	fmt.Print("set position and value (e.g: tr <enter> x): \n")
 	fmt.Scan(&playerPosition, &playerValue)
 	return playerPosition, strings.ToUpper(playerValue)
 }
