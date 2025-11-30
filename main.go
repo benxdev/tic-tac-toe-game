@@ -2,9 +2,7 @@ package main
 
 import (
 	"fmt"
-	// "bufio"
 	"os"
-	// "strings"
 )
 
 func main() {
@@ -13,17 +11,43 @@ func main() {
 	fmt.Print("Enter player 2 name: ")
 	P2, K2 := GetPlayerName()
 
-	if  P1 == K1 && P1 != K2 {
-		Mp := make(map[string]string)
-		Mp[K1] = GetPlayerValue(1)
-		Mp[K2] = GetPlayerValue(2)
-		fmt.Printf("Player 1, %s, has play value of %s.\n", P1, Mp[K1])
-		fmt.Printf("Player 2, %s, has play value of %s.\n", P2, Mp[K2])
+	// set player value ownership
+	Mp := make(map[string]string)
+	Mp[K1] = "X"
+	Mp[K2] = "O"
+
+	if P1 == K1 && P1 != K2 {
+		fmt.Printf("%s(1) has play value of %s.\n", P1, Mp[K1])
+		fmt.Printf("%s(2) has play value of %s.\n", P2, Mp[K2])
 	} else {
 		fmt.Print("Both Player names cannot be equal.")
 		os.Exit(0)
 	}
 
-	fmt.Println("Default board:")
+	fmt.Print("\nPlaying board:\n")
 	PrintM(M)
+
+	// ********** PROCEED TO GAMEPLAY  **********
+	// receive player position and value
+	pos, val := GetPositionAndPlayValue()
+
+	// end game here if user value input is not a valid position or value of X or O.
+	if !InputIsOk(pos, val) {
+		fmt.Print("Invalid Input - Game Over!")
+		os.Exit(0)
+	}
+
+	// proceed
+	row, col := CheckPositionInput(pos) // e.g:  0, 1
+	M[row][col] = val
+	state := M // set state as current value of M after modification.
+
+	fmt.Print("\nCurrent board:\n")
+	PrintM(state)
+
+	SwitchTurn(val, P1, P2)
+
+	//modify M
+	history := MStateRecord(state)
+	M = MStateRetrieve(history)
 }
