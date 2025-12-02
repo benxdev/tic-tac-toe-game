@@ -16,6 +16,7 @@ func main() {
 	Mp[K1] = "X"
 	Mp[K2] = "O"
 
+	// Set player names and value
 	if P1 == K1 && P1 != K2 {
 		fmt.Printf("%s(1) has play value of %s.\n", P1, Mp[K1])
 		fmt.Printf("%s(2) has play value of %s.\n", P2, Mp[K2])
@@ -25,13 +26,13 @@ func main() {
 	}
 
 	fmt.Print("\nPlaying board:\n")
-	PrintM(M)
+	PrintM(Board)
 	fmt.Printf("\n%s(1) to start,\n", P1)
 
 	// ********** PROCEED TO GAMEPLAY  **********
 
 	for {
-		v, won := DetermineWin(M)
+		v, won := DetermineWin(Board)
 		if !won {
 			// receive player position and value
 			pos, val := GetPositionAndPlayValue()
@@ -44,28 +45,35 @@ func main() {
 
 			// proceed
 			row, col := CheckPositionInput(pos) // e.g:  0, 1
-			M[row][col] = val
-			state := M // set state as current value of M after modification.
+			Board[row][col] = val
+			state := Board // set state as current value of M after modification.
 
-			fmt.Print("Current board:\n")
-			PrintM(state)
+			if !won {
+				fmt.Print("Current board:\n")
+				PrintM(state)
+				if val == "X" {
+					fmt.Println("Next Player Turn: ", P2)
+				}
+				if val == "O" {
+					fmt.Println("Next Player Turn: ", P1)
+				}
+			}
 
-			// SwitchTurn(val, P1, P2)
-
-			//modify M
+			// update Board:
 			history := MStateRecord(state)
-			M = MStateRetrieve(history)
+			Board = MStateRetrieve(history)
 
 		} else {
-			switch(v) {
-			case Mp[K1]:
-				fmt.Println(P1, "Wins!")
-			case Mp[K2]:
-				fmt.Println(P2, "Wins!")
+				fmt.Print("\nFinal board result:\n")
+				PrintM(Board)
+				switch v {
+				case Mp[K1]:
+					fmt.Println(P1, "Wins!")
+				case Mp[K2]:
+					fmt.Println(P2, "Wins!")
+				}
+				os.Exit(0)
 			}
-			os.Exit(0)
-		}
 
 	}
-
 }

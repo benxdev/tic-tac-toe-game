@@ -11,34 +11,38 @@ import (
 // returns valid name input as a string.
 func GetPlayerName() (string, string) {
 	scanner := bufio.NewScanner(os.Stdin)
-	if !scanner.Scan() {
-		fmt.Println("Game Over.")
-		os.Exit(0)
-	}
-	input := strings.TrimSpace(scanner.Text())
-	if input == "" {
-		fmt.Println("Invalid Input - Game Over!")
-		os.Exit(0)
-	}
-	return input, input
-}
+	trials := 2
 
-// returns a message that tells the players their player numbers with their names.
-func SetPlayerValue(n uint8) string {
-	if n == 1 {
-		return "X"
+	for i := range trials {
+		if scanner.Scan() {
+			input := strings.TrimSpace(scanner.Text())
+			if input == "" {
+				remaining := trials - i - 1
+				if remaining > 0 {
+					fmt.Printf("Player name cannot be blank. %d attempt(s) left: \nTry again: ", remaining)
+				} else {
+					fmt.Println("No attempts left - Game Over!")
+					os.Exit(0)
+				}
+			} else {
+				return input, input
+			}
+		} else {
+			// EOF.
+			os.Exit(1)
+		}
 	}
-	if n == 2 {
-		return "O"
-	}
-	return ""
+	// will never run
+	return "", ""
 }
 
 // get the playing position and value.
 func GetPositionAndPlayValue() (string, string) {
-	// get the position of placement and value to be placed.
-	var playerPosition, playerValue string
 	fmt.Print("set position and value (e.g: tr <enter> x): \n")
-	fmt.Scan(&playerPosition, &playerValue)
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Scan()
+	playerPosition := scanner.Text()
+	scanner.Scan()
+	playerValue := scanner.Text()
 	return playerPosition, strings.ToUpper(playerValue)
 }

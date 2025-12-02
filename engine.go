@@ -30,24 +30,10 @@ func InputIsOk(p, v string) bool {
 	return validP && validV
 }
 
-// indicate player turns.
-func SwitchTurn(v, p1, p2 string) {
-	vHis := []string{}
-	vHis = append(vHis, v)
-	v = vHis[len(vHis)-1]
-	if v == "X" {
-		fmt.Println("Next Player Turn: ", p2)
-	}
-	if v == "O" {
-		fmt.Println("Next Player Turn: ", p1)
-	}
-}
-
-
 // store the current playing state of the matrix.
 func MStateRecord(m Matrix) []Matrix {
 	newState := m
-	history := History
+	var history = []Matrix{} 
 	history = append(history, newState)
 	return history
 }
