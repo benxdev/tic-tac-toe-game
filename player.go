@@ -9,14 +9,13 @@ import (
 
 // GetPlayerName() receives the name of a player,
 // returns valid name input as a string.
-func GetPlayerName() (string, string) {
+func GetPlayerName() string {
 	scanner := bufio.NewScanner(os.Stdin)
 	trials := 2
-
 	for i := range trials {
 		if scanner.Scan() {
-			input := strings.TrimSpace(scanner.Text())
-			if input == "" {
+			name := strings.TrimSpace(scanner.Text())
+			if name == "" {
 				remaining := trials - i - 1
 				if remaining > 0 {
 					fmt.Printf("Player name cannot be blank. %d attempt(s) left: \nTry again: ", remaining)
@@ -25,7 +24,7 @@ func GetPlayerName() (string, string) {
 					os.Exit(0)
 				}
 			} else {
-				return input, input
+				return name
 			}
 		} else {
 			// EOF.
@@ -33,16 +32,15 @@ func GetPlayerName() (string, string) {
 		}
 	}
 	// will never run
-	return "", ""
+	return ""
 }
 
 // get the playing position and value.
-func GetPositionAndPlayValue() (string, string) {
-	fmt.Print("set position and value (e.g: tr <enter> x): \n")
+func GetPosition() string {
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
-	playerPosition := scanner.Text()
-	scanner.Scan()
-	playerValue := scanner.Text()
-	return playerPosition, strings.ToUpper(playerValue)
+	pos := scanner.Text()
+	return pos
 }
+
+// get the playing value.

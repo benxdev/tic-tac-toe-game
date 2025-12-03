@@ -3,7 +3,7 @@ package main
 
 import (
 	"fmt"
-	// "os"
+	"strconv"
 	"strings"
 )
 
@@ -17,8 +17,15 @@ func PrintM(m Matrix) {
 // checks the user position input and assigns the coordinates from AlignmentMap
 func CheckPositionInput(s string) (row, col int) {
 	key := strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(s, " ", ""), "-", ""))
+
+	// when a string position is used by the player.
 	if pos, found := AlignmentMap[key]; found {
 		return pos[0], pos[1]
+	}
+	// when an integer position is used by the player.
+	intKey, _ := strconv.Atoi(s)
+	if intPos, found := AlignmentIntMap[intKey]; found {
+		return intPos[0], intPos[1]
 	}
 	return 0, 0
 }
@@ -26,14 +33,14 @@ func CheckPositionInput(s string) (row, col int) {
 // check for valid input from player.
 func InputIsOk(p, v string) bool {
 	_, validP := AlignmentMap[p]
-	validV := v == "X" || v == "O"
+	validV := v == Player1.Value || v == Player2.Value
 	return validP && validV
 }
 
 // store the current playing state of the matrix.
 func MStateRecord(m Matrix) []Matrix {
 	newState := m
-	var history = []Matrix{} 
+	var history = []Matrix{}
 	history = append(history, newState)
 	return history
 }
