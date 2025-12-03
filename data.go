@@ -20,8 +20,6 @@ type Player struct {
 var Player1 = Player{Name: "", Number: 1, Value: "X"}
 var Player2 = Player{Name: "", Number: 2, Value: "O"}
 
-var PlayValues []string
-
 // match player position input to built-in coordinate postions
 var AlignmentMap = map[string][2]int{
 	"tl": {0, 0}, "topleft": {0, 0}, "top-left": {0, 0},

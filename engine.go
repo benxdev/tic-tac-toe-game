@@ -15,14 +15,11 @@ func PrintM(m Matrix) {
 }
 
 // checks the user position input and assigns the coordinates from AlignmentMap
-func CheckPositionInput(s string) (row, col int) {
+func ParsePosition(s string) (row, col int) {
 	key := strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(s, " ", ""), "-", ""))
-
-	// when a string position is used by the player.
 	if pos, found := AlignmentMap[key]; found {
 		return pos[0], pos[1]
 	}
-	// when an integer position is used by the player.
 	intKey, _ := strconv.Atoi(s)
 	if intPos, found := AlignmentIntMap[intKey]; found {
 		return intPos[0], intPos[1]
@@ -30,42 +27,37 @@ func CheckPositionInput(s string) (row, col int) {
 	return 0, 0
 }
 
-// check for valid input from player.
-func InputIsOk(p, v string) bool {
+func InputIsOk(p string) bool {
 	_, validP := AlignmentMap[p]
-	validV := v == Player1.Value || v == Player2.Value
-	return validP && validV
+	intKey, _ := strconv.Atoi(p)
+	_, validIntP := AlignmentIntMap[intKey]
+	return validP || validIntP
 }
 
-// store the current playing state of the matrix.
 func MStateRecord(m Matrix) []Matrix {
 	newState := m
 	var history = []Matrix{}
 	history = append(history, newState)
 	return history
 }
-
-// collect the recently stores playing state of the matrix.
 func MStateRetrieve(hs []Matrix) Matrix {
 	currentState := hs[len(hs)-1]
 	return currentState
 }
-
-// checks that a player has won by putting their own value in a straight line.
 func DetermineWin(m Matrix) (string, bool) {
-	// check rows.
+	// rows.
 	for i := range 3 {
 		if m[i][0] != "-" && m[i][0] == m[i][1] && m[i][1] == m[i][2] {
 			return m[i][0], true
 		}
 	}
-	// check columns.
+	// columns.
 	for j := range 3 {
 		if m[0][j] != "-" && m[0][j] == m[1][j] && m[1][j] == m[2][j] {
 			return m[0][j], true
 		}
 	}
-	// check two diagonals.
+	// diagonals.
 	if m[0][0] != "-" && m[0][0] == m[1][1] && m[1][1] == m[2][2] {
 		return m[0][0], true
 	}

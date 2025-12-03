@@ -6,8 +6,6 @@ import (
 )
 
 func main() {
-	PlayValues = append(PlayValues, Player1.Value, Player2.Value)
-
 	// Player names in:
 	fmt.Print("Enter Player 1 name: ")
 	Player1.Name = GetPlayerName()
@@ -15,8 +13,7 @@ func main() {
 	Player2.Name = GetPlayerName()
 
 	if Player1.Name != Player2.Name {
-		fmt.Printf("%s has play value of %s.\n", Player1.Name, Player1.Value)
-		fmt.Printf("%s has play value of %s.\n", Player2.Name, Player2.Value)
+		fmt.Printf("%s is %s.\n%s is %s.\n", Player1.Name, Player1.Value, Player2.Name, Player2.Value)
 	} else {
 		fmt.Print("Both Player names cannot be equal.")
 		os.Exit(0)
@@ -33,27 +30,30 @@ func main() {
 		v, won := DetermineWin(Board)
 		if !won {
 			// receive player position.
+			fmt.Printf("%s (%s), enter position (1-9): ", current.Name, current.Value)
 			pos := GetPosition()
 
-			// define val
-			val := current.Value
+			if !InputIsOk(pos) {
+				fmt.Println("Invalid input! Please enter a number between 1 and 9.")
+				continue 
+			}
 
-			// proceed
-			row, col := CheckPositionInput(pos) // e.g:  0, 1
+			row, col := ParsePosition(pos)
 
-			Board[row][col] = val
+			// Check if position is already taken
+			if Board[row][col] != "-" {
+				fmt.Println("Position is taken. Choose a different one.")
+				continue
+			}
+
+			// Valid empty position → place the mark
+			Board[row][col] = current.Value
+		
 			state := Board // set state as current value of M after modification.
 
 			if !won {
 				fmt.Print("Current board:\n")
 				PrintM(state)
-
-				switch val {
-				case Player1.Value:
-					fmt.Println("Next Player Turn: ", Player2.Name)
-				case Player2.Value:
-					fmt.Println("Next Player Turn: ", Player1.Name)
-				}
 
 				// switch players
 				if current.Name == Player1.Name {
@@ -65,25 +65,18 @@ func main() {
 				// update Board:
 				history := MStateRecord(state)
 				Board = MStateRetrieve(history)
-			} else {
-				fmt.Print("\nFinal board result:\n")
-				PrintM(Board)
-				switch v {
-				case Player1.Value:
-					fmt.Println(Player1.Name, "Wins!")
-				case Player2.Value:
-					fmt.Println(Player2.Name, "Wins!")
-				}
-				os.Exit(0)
 			}
 
+		} else {
+			fmt.Print("\nFinal board result:\n")
+			PrintM(Board)
+			switch v {
+			case Player1.Value:
+				fmt.Println(Player1.Name, "Wins!")
+			case Player2.Value:
+				fmt.Println(Player2.Name, "Wins!")
+			}
+			os.Exit(0)
 		}
-
 	}
 }
-
-// // end game here if user value input is not a valid position or value of X or O.
-// if !InputIsOk(pos, val) {
-// 	fmt.Print("Invalid Input - Game Over!")
-// 	os.Exit(0)
-// }
