@@ -76,6 +76,8 @@ func main() {
 			case Player2.Value:
 				fmt.Println(Player2.Name, "Wins!")
 			}
+			fmt.Println("\nPress Enter to close...")
+			fmt.Scanln() 
 			os.Exit(0)
 		}
 	}
