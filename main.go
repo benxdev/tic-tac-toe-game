@@ -25,17 +25,19 @@ func main() {
 
 	// ********** PROCEED TO GAMEPLAY  **********
 	current := Player1
+		moves := 1
 
 	for {
 		v, won := DetermineWin(Board)
 		if !won {
+			
 			// receive player position.
 			fmt.Printf("%s (%s), enter position (1-9): ", current.Name, current.Value)
 			pos := GetPosition()
 
 			if !InputIsOk(pos) {
 				fmt.Println("Invalid input! Please enter a number between 1 and 9.")
-				continue 
+				continue
 			}
 
 			row, col := ParsePosition(pos)
@@ -48,9 +50,19 @@ func main() {
 
 			// Valid empty position → place the mark
 			Board[row][col] = current.Value
-		
-			state := Board // set state as current value of M after modification.
+			moves = moves + 1
+			//change this
+			if moves == 9 && won {
+				fmt.Print("\nFinal board result:\n")
+				PrintM(Board)
+				fmt.Println("It's a draw!")
+				fmt.Println("\nPress Enter to close...")
+				fmt.Scanln()
+				os.Exit(0)
+			}
 
+			state := Board // set state as current value of M after modification.
+			
 			if !won {
 				fmt.Print("Current board:\n")
 				PrintM(state)
@@ -66,7 +78,6 @@ func main() {
 				history := MStateRecord(state)
 				Board = MStateRetrieve(history)
 			}
-
 		} else {
 			fmt.Print("\nFinal board result:\n")
 			PrintM(Board)
@@ -77,8 +88,9 @@ func main() {
 				fmt.Println(Player2.Name, "Wins!")
 			}
 			fmt.Println("\nPress Enter to close...")
-			fmt.Scanln() 
+			fmt.Scanln()
 			os.Exit(0)
 		}
+		
 	}
 }
