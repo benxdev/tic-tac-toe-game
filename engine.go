@@ -5,6 +5,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -74,10 +75,8 @@ func DetermineWin(m Matrix) (string, bool) {
 
 func BoardIsFull(m Matrix) bool {
     for _, row := range m {
-        for _, cell := range row {
-            if cell == "-" { // or whatever you use for empty: " ", "-"
+        if slices.Contains(row, "-") { // or whatever you use for empty: " ", "-"
                 return false
-            }
         }
     }
     return true
